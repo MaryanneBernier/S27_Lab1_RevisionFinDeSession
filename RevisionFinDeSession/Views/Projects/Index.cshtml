@@ -1,4 +1,4 @@
-﻿@model IEnumerable<RevisionFinDeSession.Models.Project>
+﻿@model IEnumerable<RevisionFinDeSession.ViewModels.ProjectVM>
 
 @{
     ViewData["Title"] = "Index";
@@ -13,13 +13,16 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Name)
+                @Html.DisplayNameFor(model => model.Project.Name)
             </th>
             <th>
                 <!-- Afficher le nombre de tâches complétées -->
+                @Html.DisplayNameFor(model => model.NbCompletedTasks)
+                
             </th>
             <th>
                 <!-- Afficher le nombre de tâches incomplétées -->
+                @Html.DisplayNameFor(model => model.NbUncompletedTasks)
             </th>
             <th></th>
         </tr>
@@ -29,17 +32,19 @@
         {
             <tr>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Name)
+                    @Html.DisplayFor(modelItem => item.Project.Name)
                 </td>
                 <td>
                     <!-- Afficher le nombre de tâches complétées -->
+                   @item.NbCompletedTasks
                 </td>
                 <td>
                     <!-- Afficher le nombre de tâches incomplétées -->
+                    @item.NbUncompletedTasks
                 </td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id">@Locals["Edit"]</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Id">@Locals["Delete"]</a>
+                    <a asp-action="Edit" asp-route-id="@item.Project.Id">@Locals["Edit"]</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Project.Id">@Locals["Delete"]</a>
                 </td>
             </tr>
         }

@@ -126,4 +126,19 @@
   <data name="Name" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>The name is required.</value>
+  </data>
+  <data name="CommentsRequired" xml:space="preserve">
+    <value>Comments are required.</value>
+  </data>
+  <data name="NameLength" xml:space="preserve">
+    <value> The name must contain between 4 and 64 characters.</value>
+  </data>
+  <data name="CommentsLength" xml:space="preserve">
+    <value> Comments must contain between 10 and 1024 characters.</value>
+  </data>
 </root>

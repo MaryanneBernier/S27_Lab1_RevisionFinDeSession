@@ -10,17 +10,50 @@
         // #D3D3D3 pour les lignes impaires
         // #E4E4E4 pour les lignes paires
 
+            function alternerCouleurs() {
+            $("tbody tr:nth-child(odd)").css("background-color", "#D3D3D3");
+            $("tbody tr:nth-child(even)").css("background-color", "#E4E4E4");
+        }
+
+        alternerCouleurs();
+
 
 
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
 
+                $(".complete").click(function () {
+            let bouton = $(this);
+            let id = $(this).attr("taskId");
+
+            $.get("/MyTasks/Complete", { "id": id },
+                function (data) {
+                    let date = new Date(data).toLocaleDateString("fr-CA");
+
+                       bouton.parent().html("<b>" + date + "</b>");
+                }
+            );
+        });
+
 
 
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
         // Note: Il faut également retirer le <tr> de la table
         // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
+
+                $(".delete").click(function () {
+            let bouton = $(this);
+            let id = $(this).attr("taskId");
+
+            $.get("/MyTasks/Delete", { "id": id },
+                function () {
+                    bouton.closest("tr").remove();
+
+                    alternerCouleurs();
+                }
+            );
+        });
 
      
     </script>
@@ -41,6 +74,7 @@
                 @Locals["IsDone"]
             </th>
             <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+            <th>Name</th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -54,7 +88,7 @@
                 <td>
                     @if (item.CompletionDate != null)
                     {
-                        <b>@item.CompletionDate?.ToShortDateString()</b>
+                        <b>@item.CompletionDate?.ToString("yyyy-MM-dd")</b>
                         
                     }
                     else
@@ -63,7 +97,11 @@
                     }
 
                 </td>
+
                 <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+                <td>
+                    @item.Project.Name
+                </td>
                 <td>
                     <button type="button" class="btn btn-primary details" taskId="@item.Id">@Locals["Details"]</button>
                     <button type="button" class="btn btn-danger delete" taskId="@item.Id">@Locals["Delete"]</button>
