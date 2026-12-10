@@ -15,6 +15,28 @@ namespace RevisionFinDeSession.Controllers
             _context = context;
         }
 
+        // VIEWMODEL ET LINQ
+        // Un ViewModel permet de regrouper un modèle
+        // et des informations supplémentaires.
+        //
+        // Select : transformer chaque élément.
+        // Where : filtrer les éléments.
+        // Count : compter les éléments.
+        // Any : vérifier si au moins un élément existe.
+        // FirstOrDefault : premier résultat ou valeur par défaut.
+        // OrderBy : trier en ordre croissant.
+        // OrderByDescending : trier en ordre décroissant.
+        // Sum : calculer une somme.
+        // ToListAsync : obtenir la liste des résultats.
+        //
+        // p représente un projet.
+        // t représente une tâche du projet.
+        //
+        // == null : tâche non complétée.
+        // != null : tâche complétée.
+        //
+        // new ProjectVM : créer un ViewModel pour chaque projet.
+
         // GET: Projets
         public async Task<IActionResult> Index()
         {

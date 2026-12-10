@@ -7,6 +7,35 @@ using RevisionFinDeSession.Data;
 using System.Globalization;
 var builder = WebApplication.CreateBuilder(args);
 
+// RAPPEL TRADUCTION I18N
+//
+// AddLocalization : indique le dossier Resources.
+// AddViewLocalization : traduction des vues.
+// AddDataAnnotationsLocalization : traduction du modèle
+// et des messages de validation.
+//
+// Fichiers de ressources pour un modèle :
+// Models.MyTask.en.resx
+// Models.MyTask.fr.resx
+//
+// Fichiers de ressources pour une vue :
+// Views.MyTasks.Index.en.resx
+// Views.MyTasks.Index.fr.resx
+//
+// Dans une vue : Locals["Cle"]
+// Dans le modèle : ErrorMessage = "Cle"
+//
+// La clé doit être exactement identique
+// à celle du fichier de ressources.
+//
+// en-US : anglais des Etats-Unis.
+// fr-CA : français canadien.
+// en et fr : cultures générales.
+//
+// Pour tester la langue dans l'URL :
+// ?culture=fr-CA&ui-culture=fr-CA
+// ?culture=en-US&ui-culture=en-US
+
 CultureInfo[] supportedCultures = new[]
   {
                 new CultureInfo("en-US"),

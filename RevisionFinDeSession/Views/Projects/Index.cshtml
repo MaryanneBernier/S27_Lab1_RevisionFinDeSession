@@ -1,5 +1,22 @@
 ﻿@model IEnumerable<RevisionFinDeSession.ViewModels.ProjectVM>
 
+@*
+    VIEWMODEL DANS UNE VUE
+
+    Le type du @model doit correspondre
+    au type envoyé par le contrôleur.
+
+    IEnumerable<Type> : liste d'éléments.
+
+    item.Project.Name : propriété du modèle Project.
+    item.NbCompletedTasks : propriété du ViewModel.
+
+    DisplayNameFor : affiche le nom de la propriété.
+    DisplayFor : affiche la valeur de la propriété.
+
+    asp-route-id : transmet le id à l'action.
+*@
+
 @{
     ViewData["Title"] = "Index";
 }

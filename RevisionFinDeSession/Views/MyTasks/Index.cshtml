@@ -10,10 +10,23 @@
         // #D3D3D3 pour les lignes impaires
         // #E4E4E4 pour les lignes paires
 
+
+        // RAPPEL SELECTEURS JQUERY
+        // $("#id") : sélectionner par identifiant.
+        // $(".classe") : sélectionner par classe.
+        // $("tr") : sélectionner toutes les balises tr.
+        // $("tbody tr") : sélectionner les tr dans tbody.
+        // :nth-child(odd) : éléments impairs.
+        // :nth-child(even) : éléments pairs.
+        // .css("propriété", "valeur") : modifier le CSS.
+
+
             function alternerCouleurs() {
             $("tbody tr:nth-child(odd)").css("background-color", "#D3D3D3");
             $("tbody tr:nth-child(even)").css("background-color", "#E4E4E4");
         }
+
+
 
         alternerCouleurs();
 
@@ -22,6 +35,25 @@
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
+
+
+        // RAPPEL AJAX GET
+        // $.get("URL", { paramètres }, function(data) {
+        //     instructions après le succès de la requête
+        // });
+        //
+        // URL : /NomControleur/NomAction
+        // Les noms des paramètres doivent correspondre
+        // aux paramètres de la méthode C#.
+        // data contient la valeur retournée par Json().
+        //
+        // $(this) : élément sur lequel on a cliqué.
+        // .attr("taskId") : récupérer la valeur de l'attribut.
+        // Conserver $(this) dans une variable avant le callback.
+        // .parent() : accéder au parent direct.
+        // .html() : remplacer le contenu HTML.
+        // new Date(data) : convertir la date reçue.
+        // toLocaleDateString() : afficher une date courte.
 
                 $(".complete").click(function () {
             let bouton = $(this);
@@ -41,6 +73,18 @@
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
         // Note: Il faut également retirer le <tr> de la table
         // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
+
+
+        // .closest("tr") : trouver la ligne du tableau
+        // qui contient le bouton.
+        // .remove() : retirer l'élément du HTML.
+        // .hide() : masquer un élément.
+        // .show() : afficher un élément.
+        // .val() : récupérer la valeur d'un input.
+        // .text() : récupérer ou modifier le texte.
+        //
+        // Après une suppression, rappeler alternerCouleurs()
+        // pour recalculer les couleurs des lignes.
 
                 $(".delete").click(function () {
             let bouton = $(this);
@@ -79,6 +123,16 @@
         </tr>
     </thead>
     <tbody>
+
+        @*
+    Model contient la liste envoyée par le contrôleur.
+    foreach permet de parcourir chaque élément.
+    item représente un élément de la liste.
+    item.Project.Name : accéder au modèle associé.
+    taskId permet de conserver le Id sur le bouton.
+*@
+
+
         @foreach (var item in Model)
         {
             <tr>

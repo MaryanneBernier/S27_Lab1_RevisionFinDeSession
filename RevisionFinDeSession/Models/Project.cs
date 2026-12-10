@@ -11,6 +11,15 @@ namespace RevisionFinDeSession.Models
         public string Name { get; set; }
 
 
+        // RELATION 1 À PLUSIEURS
+        // Un projet possède plusieurs tâches.
+        // Du côté plusieurs, utiliser List<TypeDuModele>.
+        //
+        // Après avoir modifié les relations ou les validations,
+        // dans la console du gestionnaire de package :
+        // Add-Migration NomMigration
+        // Update-Database
+
         [ValidateNever]
         public List<MyTask> Tasks { get; set; }
     }

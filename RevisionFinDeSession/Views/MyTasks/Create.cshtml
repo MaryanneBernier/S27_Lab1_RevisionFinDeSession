@@ -22,6 +22,21 @@
                 <textarea asp-for="Comments" class="form-control" style="height:200px"></textarea>
                 <span asp-validation-for="Comments" class="text-danger"></span>
             </div>
+
+
+            @*
+    SELECTLIST
+    asp-for : propriété qui recevra le Id sélectionné.
+    asp-items : liste provenant du ViewBag du contrôleur.
+
+    Syntaxe :
+    <select asp-for="CleEtrangere"
+            asp-items="ViewBag.NomListe"></select>
+
+    asp-validation-for : affiche le message d'erreur.
+    asp-action : nom de l'action du contrôleur.
+*@
+
             <div class="form-group">
                 <label asp-for="Project" class="control-label"></label>
                 <select asp-for="projectId" asp-items="ViewBag.SelectListProjets"></select>
