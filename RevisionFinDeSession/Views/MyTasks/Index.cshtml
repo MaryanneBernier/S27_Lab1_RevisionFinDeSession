@@ -30,11 +30,38 @@
 
         alternerCouleurs();
 
+        // SURLIGNER UNE CELLULE SELON UNE CONDITION
+        // .each() : parcourir chaque ligne du tableau.
+        // $(this) : ligne actuellement parcourue.
+        // .find("td") : récupérer les cellules de la ligne.
+        // .eq(index) : sélectionner une colonne (commence à 0).
+        // .text().trim() : récupérer le texte sans espaces.
+        // .css() : modifier la couleur.
+
+        // Exemple : surligner le nom des tâches complétées.
+        function surlignerCellules() {
+
+            $("tbody tr").each(function () {
+
+                let cellules = $(this).find("td");
+
+                // CONDITION : présence d'une date en gras
+                // dans la troisième colonne.
+                if (cellules.eq(2).find("b").length > 0) {
+
+                    // ACTION : surligner la deuxième colonne.
+                    cellules.eq(1).css("background-color", "yellow");
+                }
+            });
+        }
+
+        surlignerCellules();
 
 
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
+
 
 
         // RAPPEL AJAX GET
@@ -99,6 +126,29 @@
             );
         });
 
+        // AJAX + PARTIALVIEW + MODALE
+        // 1. Détecter le clic sur le bouton Details.
+        // 2. Récupérer le ID de la tâche.
+        // 3. Appeler l'action Details du contrôleur.
+        // 4. Recevoir le HTML de la PartialView.
+        // 5. Insérer le HTML dans la modale.
+        // 6. Afficher la modale.
+
+        $(".details").click(function () {
+
+            let id = $(this).attr("taskId");
+
+            $.get("/MyTasks/Details", { "id": id },
+                function (data) {
+
+                    // Insérer le HTML reçu dans le div id="content".
+                    $("#content").html(data);
+
+                    // Ouvrir la fenêtre modale.
+                    $("#showmodal").modal("show");
+                }
+            );
+        });
      
     </script>
 }

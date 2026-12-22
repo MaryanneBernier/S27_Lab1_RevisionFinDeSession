@@ -7,6 +7,23 @@ using RevisionFinDeSession.Services;
 using System.Globalization;
 var builder = WebApplication.CreateBuilder(args);
 
+
+// ===== RÉFÉRENCES POUR L'EXAMEN =====
+//
+// PRIORITAIRES
+// 10.1 : jQuery (sélecteurs, surlignage, filtres)
+// 10.2 : AJAX partie 1
+// 11.1 : AJAX partie 2
+//
+// AUTRES NOTIONS
+// 9.2  : JavaScript
+// 12.1 : Internationalisation des modèles
+// 12.2 : Internationalisation des vues
+// 8.1  : Upload d'images
+// 8.2  : Injection de dépendances (DI)
+// 9.1  : Services
+// 4.2  : PartialView et ViewModels
+
 // RAPPEL TRADUCTION I18N
 //
 // AddLocalization : indique le dossier Resources.

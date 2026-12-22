@@ -1,0 +1,19 @@
+﻿@model RevisionFinDeSession.Models.MyTask
+
+@* PARTIALVIEW
+   Reçoit un seul objet MyTask du contrôleur.
+   Affiche seulement une partie de la page.
+   Le HTML sera inséré dans la modale avec AJAX.
+*@
+
+<p>
+    <b>Nom :</b> @Model.Name
+</p>
+
+<p>
+    <b>Commentaires :</b> @Model.Comments
+</p>
+
+<p>
+    <b>Date de complétion :</b> @Model.CompletionDate
+</p>

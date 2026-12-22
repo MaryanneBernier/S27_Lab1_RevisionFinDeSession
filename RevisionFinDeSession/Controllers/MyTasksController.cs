@@ -176,6 +176,28 @@ namespace RevisionFinDeSession.Controllers
 
 
         }
-    }
 
+
+        // AJAX + PARTIALVIEW
+        // 1. Recevoir le id envoyé par JavaScript.
+        // 2. Trouver la tâche dans la BD.
+        // 3. Retourner une vue partielle avec la tâche.
+        //
+        // PartialView : retourne seulement un morceau de HTML,
+        // contrairement à View() qui retourne une page complète.
+
+        [HttpGet]
+        public IActionResult Details(int id)
+        {
+            var task = _context.MyTasks.Find(id);
+
+            if (task == null)
+            {
+                return NotFound();
+            }
+
+            return PartialView("_Details", task);
+        }
+
+    }
 }
