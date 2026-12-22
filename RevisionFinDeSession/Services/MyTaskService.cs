@@ -21,10 +21,41 @@ namespace RevisionFinDeSession.Services
             _context = context;
         }
 
-        // Récupérer toutes les tâches avec leur projet.
-        // Include = charger les données associées.
-        // ToListAsync = retourner une liste.
-        // Cette méthode sera appelée par le contrôleur.
+        // ===== RAPPEL ENTITY FRAMEWORK / LINQ =====
+        //
+        // Tout récupérer :
+        // _context.MyTasks.ToListAsync()
+        //
+        // Récupérer une relation :
+        // .Include(t => t.Project)
+        //
+        // Filtrer les tâches complétées :
+        // .Where(t => t.CompletionDate != null)
+        //
+        // Filtrer par nom :
+        // .Where(t => t.Name.Contains(nom))
+        //
+        // Trier par nom :
+        // .OrderBy(t => t.Name)
+        //
+        // Trier en ordre décroissant :
+        // .OrderByDescending(t => t.Name)
+        //
+        // Compter les tâches complétées :
+        // .Count(t => t.CompletionDate != null)
+        //
+        // Trouver un élément par ID :
+        // _context.MyTasks.Find(id)
+
+        //Select() : sélectionner ou transformer les données.
+        // Exemple : _context.MyTasks.Select(t => t.Name)
+
+        // EXEMPLE DE REQUÊTE COMPLÈTE :
+        // return await _context.MyTasks
+        //     .Include(t => t.Project)
+        //     .Where(t => t.CompletionDate != null)
+        //     .OrderBy(t => t.Name)
+        //     .ToListAsync();
         public async Task<List<MyTask>> GetAllAsync()
         {
             return await _context.MyTasks

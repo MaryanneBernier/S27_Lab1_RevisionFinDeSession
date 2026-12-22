@@ -5,6 +5,32 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RevisionFinDeSession.Models
 {
+    // ===== ANNOTATIONS ET VALIDATIONS =====
+    //
+    // [Required] : champ obligatoire.
+    //
+    // [StringLength(64, MinimumLength = 4)]
+    // Texte entre 4 et 64 caractères.
+    //
+    // [Range(1, 100)] : nombre entre 1 et 100.
+    //
+    // [DisplayName("Name")] : nom affiché dans la vue.
+    //
+    // [ValidateNever] : ignorer la validation
+    // d'une propriété de navigation.
+    //
+    // [NotMapped] : propriété non enregistrée dans la BD.
+    //
+    // ErrorMessage = "NameRequired"
+    // Clé du message d'erreur pour la traduction.
+    //
+    // DANS LE CONTROLLER POST :
+    // if (ModelState.IsValid)
+    // Vérifier les validations avant d'enregistrer.
+    //
+    // DANS LA VIEW :
+    // asp-validation-for : afficher l'erreur du champ.
+    // asp-validation-summary : afficher un résumé des erreurs.
     public class MyTask
     {
         // UPLOAD D'IMAGES
@@ -49,10 +75,28 @@ namespace RevisionFinDeSession.Models
         [DisplayName("CompletionDate")]
         public DateTime? CompletionDate { get; set; }
 
-        // RELATION 1 À PLUSIEURS
-        // Clé étrangère du côté qui appartient à un seul élément.
-        // ForeignKey indique le nom de la propriété de navigation.
-        // projectId contient le Id du projet.
+        // ===== RELATION 1 À PLUSIEURS =====
+        //
+        // Un projet possède plusieurs tâches.
+        // Une tâche appartient à un seul projet.
+        //
+        // Dans MyTask (côté plusieurs) :
+        // - Clé étrangère : public int projectId
+        // - Navigation : public Project Project
+        //
+        // Dans Project (côté un) :
+        // - Navigation : public List<MyTask> Tasks
+        //
+        // [ForeignKey("Project")] : indique la relation.
+        // [ValidateNever] : ne pas valider la navigation.
+        //
+        // Pour récupérer le projet associé :
+        // .Include(t => t.Project)
+        //
+        // Pour afficher son nom dans la vue :
+        // @item.Project.Name
+        //
+        // Après modification : migration + Update-Database.
 
         [DisplayName("Project")]
         [ForeignKey("Project")]

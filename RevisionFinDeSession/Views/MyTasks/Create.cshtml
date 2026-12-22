@@ -4,6 +4,37 @@
     ViewData["Title"] = @Locals["Create"];
 }
 
+@*
+    ===== RAPPEL VIEWS =====
+
+    @model MyTask : recevoir un seul objet.
+    @model IEnumerable<MyTask> : recevoir une liste.
+
+    @Model.Name : afficher une propriété.
+    @foreach : parcourir une liste.
+    @if : afficher selon une condition.
+
+    asp-for : propriété du modèle.
+    asp-items : options d'une liste déroulante.
+    asp-action : action du contrôleur.
+    asp-controller : nom du contrôleur.
+    asp-validation-for : message d'erreur.
+
+    SELECTLIST :
+
+    Controller GET et POST invalide :
+    ViewBag.SelectListProjets =
+        new SelectList(_context.Projects, "Id", "Name");
+
+    View :
+    <select asp-for="projectId"
+            asp-items="ViewBag.SelectListProjets">
+    </select>
+
+    Id = valeur enregistrée.
+    Name = texte affiché.
+*@
+
 <h1>@Locals["Create"]</h1>
 
 <h4>@Locals["Task"]</h4>

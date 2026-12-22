@@ -59,6 +59,35 @@ CultureInfo[] supportedCultures = new[]
                 new CultureInfo("fr-CA")
  };
 
+// ===== INTERNATIONALISATION (i18n) =====
+//
+// Program.cs : configurer les langues et la localisation.
+//
+// TRADUIRE UN MODÈLE :
+// Resources/Models.MyTask.fr.resx
+// Resources/Models.MyTask.en.resx
+//
+// Dans MyTask.cs :
+// [DisplayName("Name")]
+// [Required(ErrorMessage = "NameRequired")]
+//
+// Ajouter les clés Name et NameRequired
+// dans les fichiers .resx correspondants.
+//
+// TRADUIRE UNE VUE :
+// Resources/Views.MyTasks.Index.fr-CA.resx
+// Resources/Views.MyTasks.Index.en-US.resx
+//
+// Dans Index.cshtml :
+// @Locals["Create New"]
+// @Locals["IsDone"]
+//
+// Dans les fichiers .resx :
+// Name = clé utilisée dans le code.
+// Value = traduction dans la langue.
+//
+// Pas besoin de migration pour une traduction.
+
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
 builder.Services.AddControllersWithViews()
