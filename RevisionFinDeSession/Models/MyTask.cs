@@ -19,7 +19,6 @@ namespace RevisionFinDeSession.Models
     // [ValidateNever] : ignorer la validation
     // d'une propriété de navigation.
     //
-    // [NotMapped] : propriété non enregistrée dans la BD.
     //
     // ErrorMessage = "NameRequired"
     // Clé du message d'erreur pour la traduction.
