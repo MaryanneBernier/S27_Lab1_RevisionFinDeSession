@@ -7,6 +7,21 @@ namespace RevisionFinDeSession.Models
 {
     public class MyTask
     {
+        // UPLOAD D'IMAGES
+        // ImageName : nom du fichier enregistré dans la BD.
+        // L'image elle-même est sauvegardée dans wwwroot/images.
+        //
+        // Après l'ajout d'une propriété au modèle :
+        // 1. Outils > Gestionnaire de packages NuGet
+        // 2. Console du Gestionnaire de packages
+        // 3. Add-Migration NomMigration
+        // 4. Update-Database
+        //
+        // ERREUR "Invalid column name" :
+        // La colonne n'existe pas dans la BD.
+        // Vérifier si la migration a été appliquée.
+        public string? ImageName { get; set; }
+
 
         public int Id { get; set; }
 

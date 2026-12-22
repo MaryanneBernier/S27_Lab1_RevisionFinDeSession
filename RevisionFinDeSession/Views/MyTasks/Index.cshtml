@@ -111,6 +111,7 @@
 <table class="table">
     <thead>
         <tr>
+            <th>Image</th> @* UPLOAD : titre de la colonne *@
             <th>
                 @Html.DisplayNameFor(model => model.Name)
             </th>
@@ -136,6 +137,19 @@
         @foreach (var item in Model)
         {
             <tr>
+                @* UPLOAD D'IMAGES
+           ImageName : nom du fichier enregistré en BD.
+           src : chemin vers l'image dans wwwroot/images.
+           Vérifier si un nom d'image existe avant l'affichage.
+             *@
+
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImageName))
+                    {
+                        <img src="~/images/@item.ImageName" width="100" />
+                    }
+                </td>
+
                 <td>
                     @Html.DisplayFor(modelItem => item.Name)
                 </td>

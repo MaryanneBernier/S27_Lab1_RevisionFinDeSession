@@ -1,30 +1,44 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using RevisionFinDeSession.Data;
 using RevisionFinDeSession.Models;
+using RevisionFinDeSession.Services;
 
 namespace RevisionFinDeSession.Controllers
 {
+    // DI : recevoir le service dans le constructeur.
+    // 1. Déclarer une variable private readonly.
+    // 2. Ajouter le service en paramètre du constructeur.
+    // 3. Assigner le paramètre à la variable.
+    // 4. Utiliser _service dans les actions.
     public class MyTasksController : Controller
     {
         private readonly RevisionFinDeSessionContext _context;
 
-        public MyTasksController(RevisionFinDeSessionContext context)
+        private readonly MyTaskService _service;
+
+        // UPLOAD : permet de trouver le dossier wwwroot.
+        private readonly IWebHostEnvironment _environment;
+
+        public MyTasksController(RevisionFinDeSessionContext context, MyTaskService service, IWebHostEnvironment environment)
         {
             _context = context;
+            _service = service;
+
+            // UPLOAD : injection de l'environnement.
+            _environment = environment;
         }
 
         // GET: Taches
 
 
-        // Include : récupère aussi les données du modèle associé.
-        // Sans Include, la propriété de navigation peut être null.
-        // ToListAsync : transforme le résultat en liste.
-        // View(myTasks) : envoie la liste à la vue.
+        // Utilise le service pour récupérer les tâches.
+        // La requête EF se trouve dans MyTaskService.cs.
+        // Le service est injecté grâce à la DI.
+
         public async Task<IActionResult> Index()
         {
-            var myTasks = await _context.MyTasks.Include(t => t.Project).ToListAsync();
+            var myTasks = await _service.GetAllAsync();
             return View(myTasks);
         }
 
@@ -51,22 +65,58 @@ namespace RevisionFinDeSession.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
 
 
-        // ModelState.IsValid : vérifie les validations du modèle.
-        // Add : ajoute un élément à la BD.
-        // SaveChangesAsync : enregistre les changements.
-        // RedirectToAction : redirige vers une autre action.
-        // View(tache) : retourne au formulaire avec les données.
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(MyTask tache)
         {
             if (ModelState.IsValid)
             {
+                // ===== UPLOAD D'IMAGES =====
+
+                // 1. Récupérer les fichiers envoyés par le formulaire.
+                var files = HttpContext.Request.Form.Files;
+
+                // 2. Vérifier si une image a été sélectionnée.
+                if (files.Count > 0)
+                {
+                    var file = files[0];
+
+                    // 3. Générer un nom unique avec son extension.
+                    string extension = Path.GetExtension(file.FileName);
+                    string fileName = Guid.NewGuid().ToString() + extension;
+
+                    // 4. Trouver le dossier wwwroot/images.
+                    string folder = Path.Combine(
+                        _environment.WebRootPath, "images");
+
+                    Directory.CreateDirectory(folder);
+
+                    // 5. Construire le chemin complet.
+                    string path = Path.Combine(folder, fileName);
+
+                    // 6. Enregistrer le fichier sur le serveur.
+                    using (var stream = new FileStream(path, FileMode.Create))
+                    {
+                        await file.CopyToAsync(stream);
+                    }
+
+                    // 7. Conserver le nom de l'image dans le modèle.
+                    tache.ImageName = fileName;
+                }
+
+                // ===== FIN UPLOAD =====
+
+                // Ajouter la tâche à la BD.
                 _context.Add(tache);
                 await _context.SaveChangesAsync();
+
                 return RedirectToAction(nameof(Index));
             }
+
+            // Recréer la liste déroulante si le formulaire est invalide.
+            ViewBag.SelectListProjets =
+                new SelectList(_context.Projects, "Id", "Name");
+
             return View(tache);
         }
 

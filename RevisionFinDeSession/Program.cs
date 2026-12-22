@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using RevisionFinDeSession.Data;
+using RevisionFinDeSession.Services;
 using System.Globalization;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -57,6 +57,12 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 
 builder.Services.AddDbContext<RevisionFinDeSessionContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("RevisionFinDeSessionContext") ?? throw new InvalidOperationException("Connection string 'RevisionFinDeSessionContext' not found.")));
+
+// DI (Dependency Injection) :
+// Enregistrer les services ici, avant builder.Build().
+// Permet de recevoir le service dans un constructeur.
+
+builder.Services.AddScoped<MyTaskService>();
 
 var app = builder.Build();
 
